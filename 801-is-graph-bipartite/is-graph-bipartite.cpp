@@ -29,18 +29,12 @@ public:
 
         set<pair<int, int>> st;
         for (int i = 0; i < v; i++) {
-
-            // if (graph[i].size() == graph.size() - 1)
-            //     return false;
             for (int j = 0; j + 1 < graph[i].size(); j++) {
 
                 if (find(par, i) == find(par, graph[i][j]))
                     return false;
 
                 Union(par, rank, graph[i][j], graph[i][j + 1]);
-
-                // if (flag)
-                //     return false;
             }
         }
 
