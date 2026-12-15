@@ -5,8 +5,8 @@ public:
     }
 
     void Union(vector<int>& par, vector<int>& rank, int a, int b) {
-        a = find(par, a);
-        b = find(par, b);
+        a = find(par,a);
+        b = find(par,b);
 
         if (a == b)
             return;
@@ -18,44 +18,45 @@ public:
             par[a] = b;
         }
     }
-    vector<vector<string>> accountsMerge(vector<vector<string>>& accounts) {
-        int r = accounts.size();
+    vector<vector<string>> accountsMerge(vector<vector<string>>& acc) {
+        int v = acc.size();
 
-        vector<int> rank(r, 1);
-        vector<int> par(r, 0);
-        for (int i = 0; i < r; i++) {
+        vector<int> par(v, 0);
+        vector<int> rank(v, 1);
+        for (int i = 0;i < v; i++) {
             par[i] = i;
         }
 
-        unordered_map<string, int> emailToAcc;
+        unordered_map<string, int> mp;
 
-        for (int i = 0; i < r; i++) {
-            for (int j = 1; j < accounts[i].size(); j++) {
-                string email = accounts[i][j];
-                if (emailToAcc.find(email) == emailToAcc.end()) {
-                    emailToAcc[email] = i;
+        for (int i = 0; i < v; i++) {
+            for (int j = 1; j < acc[i].size(); j++) {
+                string email = acc[i][j];
+                if (mp.find(email) == mp.end()) {
+                    mp[email] = i;
                 } else {
-                    Union(par, rank, i, emailToAcc[email]);
+                    Union(par, rank, i, mp[email]);
                 }
             }
         }
 
-        vector<vector<string>> groups(r);
-        for (auto x : emailToAcc) {
-            int root = find(par, x.second);
-            groups[root].push_back(x.first);
+        vector<vector<string>> group(v);
+        for (auto x : mp) {
+            int root=find(par,x.second);
+            group[root].push_back(x.first);
         }
 
         vector<vector<string>> ans;
-        for (int i = 0; i < r; i++) {
-            if (groups[i].empty())
+        for (int i = 0; i < group.size(); i++) {
+            if (group[i].empty())
                 continue;
 
-            sort(groups[i].begin(), groups[i].end());
-            vector<string> temp;
-            temp.push_back(accounts[i][0]);
-            for (auto x : groups[i]) {
-                temp.push_back(x);
+            sort(group[i].begin(), group[i].end());
+            vector<string>temp;
+           temp.push_back(acc[i][0]);
+
+            for(int j=0;j<group[i].size();j++){
+                temp.push_back(group[i][j]);
             }
             ans.push_back(temp);
         }
